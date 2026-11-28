@@ -88,7 +88,7 @@ const STATUS_MESSAGE: Record<VerifyStatus, string> = {
 const isSuccess = (s: ScanUiStatus) =>
   s === "CHECKED_IN" || s === "OFFLINE" || s === "SYNCED";
 
-export default function ScannerScreen() {
+export default function ScannerScreen({ onClose }: { onClose?: () => void } = {}) {
   const { session, signOut } = useAuth();
   const token = session?.token ?? "";
 
@@ -382,9 +382,16 @@ export default function ScannerScreen() {
                 {isOnline ? "● Online" : "● Offline"} · queue: {offlineQueueCount}
               </Text>
             </View>
-            <Pressable style={styles.logoutButton} onPress={() => void signOut()}>
-              <Text style={styles.logoutText}>Log out</Text>
-            </Pressable>
+            <View style={{ flexDirection: "row", gap: 8 }}>
+              {onClose ? (
+                <Pressable style={styles.logoutButton} onPress={onClose}>
+                  <Text style={styles.logoutText}>Close</Text>
+                </Pressable>
+              ) : null}
+              <Pressable style={styles.logoutButton} onPress={() => void signOut()}>
+                <Text style={styles.logoutText}>Log out</Text>
+              </Pressable>
+            </View>
           </View>
 
           <View style={styles.manifestPanel}>
