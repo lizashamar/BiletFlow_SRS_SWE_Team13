@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "BiletFlow Staff",
+    "name": "BiletFlow",
     "slug": "biletflow-staff",
     "version": "1.0.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true
     },
@@ -12,7 +12,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Allow BiletFlow Staff to access the camera to scan event tickets."
+          "cameraPermission": "Allow BiletFlow to access the camera to scan event tickets."
         }
       ],
       "expo-secure-store",
